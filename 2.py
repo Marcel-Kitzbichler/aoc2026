@@ -1,4 +1,6 @@
 map = "roygbv"
+opt_sort = "rvbgyo"
+partB = True
 
 inputFile = open('inputs/2', 'r')
 inputstring = inputFile.read()
@@ -6,6 +8,10 @@ inputFile.close()
 
 #remove \n from the end of the string
 inputstring = inputstring[:-1]
+
+if partB:
+    #sort all charactes in inputstring by the order of opt_sort
+    inputstring = ''.join(sorted(inputstring, key=lambda x: opt_sort.index(x)))
 
 position = 0
 distanceTraveled = 0
